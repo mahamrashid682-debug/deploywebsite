@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computational Tasks  </title>
+        <script>
+        function generateTable() {
+            let num = document.getElementById('tableNumber').value;
+            let result = "";
+            if(num === "") {
+                result = "Please enter a number!";
+            } else {
+                num = Number(num);
+                for(let i = 1; i <= 10; i++) {
+                    result += `${num} x ${i} = ${num * i}<br>`;
+                }
+            }
+            document.getElementById('output').innerHTML = result;
+        }
+        function generateSequence() {
+            let limit = document.getElementById('sequenceLimit').value;
+            let result = "";
+            if(limit === "") {
+                result = "Please enter a limit!";
+            } else {
+                limit = Number(limit);
+                for(let i = 1; i <= limit; i++) {
+                    result += i + (i < limit ? ", " : "");
+                }
+            }
+            document.getElementById('output').innerHTML = result;
+        }
+        function calculatePower() {
+            let base = document.getElementById('baseNumber').value;
+            let exponent = document.getElementById('exponent').value;
+            let result = "";
+            if(base === "" || exponent === "") {
+                result = "Please enter both base and exponent!";
+            } else {
+                base = Number(base);
+                exponent = Number(exponent);
+                result = `${base} ^ ${exponent} = ${Math.pow(base, exponent)}`;
+            }
+            document.getElementById('output').innerHTML = result;
+        }
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ad9fb7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #f0e6f6;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 20px;
+        }
+
+        .task {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #562851;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        input[type="number"] {
+            padding: 8px;
+            width: 80%;
+            margin-bottom: 10px;
+            border: 1px solid #888;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            background-color: #562851;
+            color: white;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #530933;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #888;
+            background-color: #e0f7fa;
+            border-radius: 5px;
+            min-height: 50px;
+            word-wrap: break-word;
+        }
+
+        .output-container {
+            width: 100%;
+            margin-top: 20px;
+            max-width: 1200px;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1>Computational Tasks</h1>
+        <div class="container">
+            <div class="task">
+                <h3>Generate Table</h3>
+                <input type="number" id="tableNumber" placeholder="Enter number"><br>
+                <button onclick="generateTable()">Generate</button>
+            </div>
+
+            <div class="task">
+                <h3>Number Sequence</h3>
+                <input type="number" id="sequenceLimit" placeholder="Enter limit"><br>
+                <button onclick="generateSequence()">Generate</button>
+            </div>
+
+            <div class="task">
+                <h3>Calculate Power</h3>
+                <input type="number" id="baseNumber" placeholder="Base"><br>
+                <input type="number" id="exponent" placeholder="Exponent"><br>
+                <button onclick="calculatePower()">Calculate</button>
+            </div>
+        </div>
+
+        <div class="output-container">
+            <div id="output"></div>
+        </div>
+    </div>
+
+</body>
+</html>
